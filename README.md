@@ -184,6 +184,16 @@ VirtualBox üzerinde sıfırdan kurduğum, tek domain controller ve tek client't
 
 ![19b - Kota aşımı hatası](screenshots/19b.png)
 
+### 7. PowerShell ile OU, grup ve kullanıcı yönetimi
+- Active Directory modülünü kullanarak DC01'de PowerShell ile yeni bir OU, bir güvenlik grubu ve bir kullanıcı oluşturdum, kullanıcıyı gruba ekledim.
+- Kullanılan komutlar: `New-ADOrganizationalUnit` (`Muhasebe` OU'su), `New-ADGroup` (`Muhasebe-Ekibi`, Global / Security), `New-ADUser` (`test.user3`), `Add-ADGroupMember`.
+- Parola `ConvertTo-SecureString` ile güvenli dizi olarak verildi. OU yolları `$base` ve `$sirket` değişkenlerinde tutuldu.
+- Her adımın sonucu `Get-ADOrganizationalUnit`, `Get-ADGroup`, `Get-ADUser` ve `Get-ADGroupMember` ile doğrulandı.
+
+**Görsel ps01: PowerShell ile oluşturulan OU, grup, kullanıcı ve üyelik doğrulaması**
+
+![ps01 - PowerShell ile oluşturulan OU, grup, kullanıcı ve üyelik doğrulaması](screenshots/ps01.png)
+
 ## Karşılaştığım Sorunlar ve Çözümleri
 
 **1. Internal Network seçeneği görünmüyordu**
@@ -227,12 +237,14 @@ gpupdate /force
 gpresult /r /scope user
 gpresult /r /scope computer
 gpresult /h rapor.html /f
+Get-ADOrganizationalUnit -Filter * | Select Name
+Get-ADGroupMember "Muhasebe-Ekibi" | Select Name
 ```
 
 ## Gelecek Adımlar
 - İkinci domain controller ekleyip `repadmin /replsummary` ile replikasyonu doğrulamak
 - Domain controller'ı kontrolsüz kaybedip metadata cleanup yapmak, FSMO rolü transfer/seize denemek
-- Aynı lab'ın OU, grup ve kullanıcı oluşturma kısmını PowerShell script'iyle otomatikleştirmek (`New-ADOrganizationalUnit`, `New-ADUser`)
+- PowerShell ile elle çalıştırdığım OU, grup ve kullanıcı komutlarını tekrar çalıştırılabilir bir `.ps1` script dosyasına dönüştürmek
 
 ## Not
 Lab Oracle VirtualBox üzerinde çalışmaktadır. Hyper-V veya VMware gibi tip-1 hypervisor ortamlarında deneyim ayrıca belirtilmedikçe bu repo kapsamında değildir.
