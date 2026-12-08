@@ -245,7 +245,6 @@ Get-ADGroupMember "Muhasebe-Ekibi" | Select Name
 - **İkinci domain controller ve metadata cleanup:** Bu konuyu daha önce ayrı bir lab oturumunda uygulamalı çalıştım (ikinci DC ekleme, arıza durumunda sistemden kaldırma). Bu repodaki ortamda belgelenmedi; yeniden kurup `repadmin /replsummary` doğrulamasıyla ekran görüntülü olarak buraya eklemeyi planlıyorum.
 - FSMO rollerini transfer/seize etmeyi denemek
 - PowerShell ile elle çalıştırdığım OU, grup ve kullanıcı komutlarını tekrar çalıştırılabilir bir `.ps1` script dosyasına dönüştürmek
-- PowerShell ile elle çalıştırdığım OU, grup ve kullanıcı komutlarını tekrar çalıştırılabilir bir `.ps1` script dosyasına dönüştürmek
 
 ## Not
 Lab Oracle VirtualBox üzerinde çalışmaktadır. Hyper-V veya VMware gibi tip-1 hypervisor ortamlarında deneyim ayrıca belirtilmedikçe bu repo kapsamında değildir.
