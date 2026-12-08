@@ -242,8 +242,9 @@ Get-ADGroupMember "Muhasebe-Ekibi" | Select Name
 ```
 
 ## Gelecek Adımlar
-- İkinci domain controller ekleyip `repadmin /replsummary` ile replikasyonu doğrulamak
-- Domain controller'ı kontrolsüz kaybedip metadata cleanup yapmak, FSMO rolü transfer/seize denemek
+- **İkinci domain controller ve metadata cleanup:** Bu konuyu daha önce ayrı bir lab oturumunda uygulamalı çalıştım (ikinci DC ekleme, arıza durumunda sistemden kaldırma). Bu repodaki ortamda belgelenmedi; yeniden kurup `repadmin /replsummary` doğrulamasıyla ekran görüntülü olarak buraya eklemeyi planlıyorum.
+- FSMO rollerini transfer/seize etmeyi denemek
+- PowerShell ile elle çalıştırdığım OU, grup ve kullanıcı komutlarını tekrar çalıştırılabilir bir `.ps1` script dosyasına dönüştürmek
 - PowerShell ile elle çalıştırdığım OU, grup ve kullanıcı komutlarını tekrar çalıştırılabilir bir `.ps1` script dosyasına dönüştürmek
 
 ## Not
